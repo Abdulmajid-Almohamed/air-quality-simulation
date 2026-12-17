@@ -1,68 +1,51 @@
-# Java Air Quality Simulation
+# Air Quality Simulation
 
-A Java air quality simulation project built with object-oriented design. The project models different elements on a map, such as cars, buses, bikes, airplanes, and woodland, and simulates how they affect pollution levels over time.
+A Java application that simulates pollution on a map. Cars, buses, bikes, planes and woodland each have their own behaviour. The project was built in a university group to practise object-oriented programming and GUI interaction.
 
-The project was developed as part of an object-oriented programming course. It focuses on inheritance, polymorphism, GUI interaction, and simulation logic.
+## How it works
 
-## Features
+Select an element and place it on the map, then advance the simulation one step at a time.
 
-- Interactive map-based simulation
-- Add different element types to the map
-- Moving elements such as cars, buses, bikes, and airplanes
-- Non-moving woodland elements
-- Pollution generation from vehicles
-- Pollution reduction from woodland
-- Pollution diffusion over the grid
-- Removes moving elements when they leave the grid
-- Validates land-based placement for relevant elements
+- Cars and buses choose a new direction each step and add pollution.
+- Bikes move without adding pollution.
+- Planes move five cells at a time in a fixed direction and add pollution.
+- Woodland stays in place and reduces pollution in its cell.
 
-## Tech Stack
+Each step moves the elements, removes those that leave the grid and spreads pollution by averaging each cell with its available horizontal and vertical neighbours. Land-based elements are checked against the map before placement and movement.
 
-- Java
-- Object-oriented programming
-- Swing-based course GUI
-- Course-provided support library
+The element classes share an abstract base class and implement their own movement and image methods. The GUI and map resources come from a course support library.
 
-## Key Concepts
+## Built with
 
-- Inheritance
-- Abstract classes
-- Polymorphism
-- Method overriding
-- Encapsulation
-- GUI event handling
-- Grid-based simulation
-- Basic diffusion logic
+Java, inheritance, polymorphism, Swing-based course tools and a grid-based simulation.
 
-## Project Structure
+## Setup
+
+Use JDK 21 or later. You also need the course library `assignment1-v1.jar`, which provides the `se.mau.DA343A.VT25.assignment1` classes and map images. It is not included in this repository.
+
+Put your copy of that JAR in a local `lib/` folder. From the project root on macOS or Linux:
+
+```bash
+mkdir -p out
+javac --release 21 -cp 'lib/*' -d out src/Main.java src/elements/*.java src/view/*.java
+java -cp 'out:lib/*' Main
+```
+
+On Windows, use `java -cp "out;lib/*" Main` to launch it.
+
+## Project structure
 
 ```text
-src/
-  Main.java
-  elements/
-    AirPlane.java
-    Bike.java
-    Buss.java
-    Car.java
-    Elements.java
-    ElementType.java
-    WoodLand.java
-  view/
-    Definition.java
+src/Main.java        Starts the application
+src/elements/        Element types, movement and pollution behaviour
+src/view/Definition.java
+                     Placement, simulation steps and GUI updates
 ```
-## How It Works
-The simulation uses a course-provided GUI and map. The user selects an element type and places it on the grid. Each element has its own behavior:
 
-Cars and buses move randomly and increase pollution
-Bikes move randomly without creating pollution
-Airplanes move in a fixed direction and create pollution
-Woodland stays in place and reduces pollution
-After each time step, the simulation moves active elements, updates pollution values, diffuses pollution across nearby grid cells, and repaints the GUI.
+## Checks and limitations
 
-Dependencies
-This project depends on a course-provided library from Malmö University. The .jar file is not included in this repository because it is an external course dependency.
+The complete source compiles with JDK 23 targeting Java 21 and the original course JAR. The GUI has not been retested during this check, and there are no automated simulation tests in the repository.
 
-To run the project locally, the required course library must be added to the classpath.
+This is a simple teaching model. Its pollution values and spreading rules have not been validated against real air-quality measurements. Movement uses random directions, so runs can produce different results.
 
-Status
-Educational Java project focused on object-oriented design, GUI interaction, and simulation logic.
+Source and dependency details are in [CREDITS.md](CREDITS.md).

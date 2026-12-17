@@ -33,3 +33,6 @@ bin/
 ### Java ###
 *.class
 *.log
+
+# Local course library
+lib/
